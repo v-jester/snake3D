@@ -133,7 +133,7 @@ function updateCamera() {
   const moveDir = getWorldDirection(head.face, snakeDir);
   targetCameraUp.set(moveDir[0], moveDir[1], moveDir[2]);
 
-  const smoothFactor = 0.04;
+  const smoothFactor = 0.05;
 
   currentCameraPos.x +=
     (cameraTargetPos.x - currentCameraPos.x) * smoothFactor;

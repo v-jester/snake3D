@@ -61,7 +61,7 @@ function spawnTeleports() {
 
   const n = CONFIG.gridSize;
 
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 200; attempt++) {
     const face = Math.floor(Math.random() * 6);
     const i = Math.floor(Math.random() * n);
     const j = Math.floor(Math.random() * n);
@@ -75,7 +75,7 @@ function spawnTeleports() {
     }
   }
 
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 200; attempt++) {
     let face = Math.floor(Math.random() * 6);
     if (attempt < 50) {
       while (face === teleportEntry.face) {

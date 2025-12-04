@@ -1,0 +1,65 @@
+.hud {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.hud-top {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.game-title {
+  font-family: "Orbitron", monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(
+    135deg,
+    var(--neon-green),
+    var(--neon-blue)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+}
+
+.score-panel {
+  top: 80px;
+  right: 30px;
+  background: var(--panel-bg);
+  border: 2px solid var(--neon-green);
+  border-radius: 15px;
+  padding: 15px 25px;
+  backdrop-filter: blur(10px);
+}
+
+.score-label {
+  font-family: "Orbitron", monospace;
+  font-size: 0.8rem;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.score-value {
+  font-family: "Orbitron", monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-shadow: 0 0 20px var(--neon-green);
+}
+
+.best-score {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(57, 255, 20, 0.3);
+}
+
+.best-score .score-value {
+  font-size: 1.5rem;
+  color: var(--neon-pink);
+  text-shadow: 0 0 15px var(--neon-pink);
+}

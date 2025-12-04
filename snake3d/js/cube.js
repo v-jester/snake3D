@@ -38,7 +38,7 @@ function getSegmentOrientation(face, dir) {
   const forward = moveDir;
   const right = new THREE.Vector3().crossVectors(up, forward).normalize();
 
-  if (right.lengthSq() < 0.001) {
+  if (right.lengthSq() < 0.01) {
     right.set(1, 0, 0);
   }
 

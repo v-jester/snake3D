@@ -3,9 +3,168 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake 3D</title>
+    <title>Snake 3D - On the Surface of a Cube</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/hud.css" />
+    <link rel="stylesheet" href="css/casino.css" />
   </head>
   <body>
-    <h1>Snake 3D</h1>
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader"></div>
+      <div class="loading-text">LOADING...</div>
+    </div>
+
+    <div class="menu-screen" id="menuScreen">
+      <h1 class="menu-title">SNAKE 3D</h1>
+      <p class="menu-subtitle">On the Surface of a Cube</p>
+      <button class="start-btn" id="startBtn">START GAME</button>
+      <div class="controls-info">
+        <h3>CONTROLS</h3>
+        <p>
+          <span class="key">W</span> <span class="key">A</span>
+          <span class="key">S</span> <span class="key">D</span> or Arrow Keys
+        </p>
+        <p style="margin-top: 10px"><span class="key">ESC</span> - Pause</p>
+      </div>
+      <div class="menu-sound-settings">
+        <h3>SOUND</h3>
+        <div class="sound-control">
+          <label>Music</label>
+          <input type="range" id="musicVolume" min="0" max="100" value="30" />
+        </div>
+        <div class="sound-control">
+          <label>SFX</label>
+          <input type="range" id="sfxVolume" min="0" max="100" value="50" />
+        </div>
+        <div class="sound-control" style="justify-content: center; margin-top: 5px">
+          <button class="sound-toggle" id="muteBtn">MUTE ALL</button>
+        </div>
+      </div>
+      <div class="menu-sound-settings" style="margin-top: 15px;">
+        <h3>CUBE SIZE</h3>
+        <div class="sound-control">
+          <label>Grid: <span id="gridSizeValue">8</span>x<span id="gridSizeValue2">8</span></label>
+          <input type="range" id="gridSizeSlider" min="5" max="15" value="8" />
+        </div>
+      </div>
+    </div>
+
+    <div class="pause-screen hidden" id="pauseScreen">
+      <h1 class="pause-title">PAUSED</h1>
+      <p class="pause-hint">Press <span class="key">ESC</span> to continue</p>
+      <div class="pause-settings">
+        <div class="pause-section">
+          <h3>SOUND</h3>
+          <div class="sound-control">
+            <label>Music</label>
+            <input type="range" id="pauseMusicVolume" min="0" max="100" value="30">
+          </div>
+          <div class="sound-control">
+            <label>SFX</label>
+            <input type="range" id="pauseSfxVolume" min="0" max="100" value="50">
+          </div>
+          <div class="sound-control" style="justify-content: center;">
+            <button class="sound-toggle" id="pauseMuteBtn">MUTE ALL</button>
+          </div>
+        </div>
+        <div class="pause-section">
+          <h3>SKIN</h3>
+          <div class="skin-selector">
+            <button class="skin-btn active" data-skin="classic">CLASSIC</button>
+            <button class="skin-btn" data-skin="dragon">DRAGON</button>
+            <button class="skin-btn" data-skin="train">TRAIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gameover-screen hidden" id="gameoverScreen">
+      <h1 class="gameover-title">GAME OVER</h1>
+      <p class="final-score">Score: <span id="finalScore">0</span></p>
+      <p class="final-score">Best: <span id="bestScoreEnd">0</span></p>
+      <p class="new-record hidden" id="newRecord">NEW RECORD!</p>
+      <button class="restart-btn" id="restartBtn">PLAY AGAIN</button>
+    </div>
+
+    <div class="hud hud-top"><h1 class="game-title">SNAKE 3D</h1></div>
+    <div class="hud score-panel">
+      <div class="score-label">SCORE</div>
+      <div class="score-value" id="currentScore">0</div>
+      <div class="best-score">
+        <div class="score-label">BEST</div>
+        <div class="score-value" id="bestScore">0</div>
+      </div>
+    </div>
+
+    <div class="techies-warning hidden" id="techiesWarning">
+      <img src="https://static.wikia.nocookie.net/dota2_gamepedia/images/4/4a/Techies_emoticon.gif" alt="Techies" class="techies-gif">
+      <div class="techies-text">MINES INCOMING!</div>
+    </div>
+
+    <div class="casino-overlay hidden" id="casinoOverlay">
+      <div class="slot-machine pixel-style">
+        <div class="slot-cabinet">
+          <div class="slot-top-decoration"></div>
+          <div class="slot-header">
+            <div class="pixel-text casino-title">JACKPOT</div>
+            <div class="slot-score">POINTS: <span id="casinoPoints">0</span></div>
+            <div class="snake-length-display">SNAKE: <span id="casinoSnakeLength">3</span></div>
+          </div>
+          <div class="slot-screen">
+            <div class="slot-display">
+              <div class="slot-reel-container">
+                <div class="slot-reel" id="reel1">?</div>
+              </div>
+              <div class="slot-reel-container">
+                <div class="slot-reel" id="reel2">?</div>
+              </div>
+              <div class="slot-reel-container">
+                <div class="slot-reel" id="reel3">?</div>
+              </div>
+            </div>
+            <div class="slot-result hidden" id="slotResult">
+              <span id="resultText">WIN!</span>
+              <span id="resultAmount">+100</span>
+            </div>
+          </div>
+          <div class="slot-controls">
+            <div class="bet-section">
+              <span class="pixel-label">BET</span>
+              <div class="bet-controls">
+                <button class="pixel-btn bet-btn" id="betDown">-</button>
+                <span class="bet-amount" id="betAmount">10</span>
+                <button class="pixel-btn bet-btn" id="betUp">+</button>
+              </div>
+            </div>
+            <button class="pixel-btn spin-btn" id="spinBtn" style="display:none;">SPIN</button>
+          </div>
+          <div class="slot-paytable pixel-paytable">
+            <div class="pay-row"><span>3x MATCH</span><span>x2-x20</span></div>
+            <div class="pay-row"><span>2x MATCH</span><span>x1</span></div>
+            <div class="pay-row"><span>LOSE</span><span>-SNAKE</span></div>
+          </div>
+        </div>
+        <div class="slot-lever-container">
+          <div class="lever-base"></div>
+          <div class="slot-lever" id="slotLever">
+            <div class="lever-ball"></div>
+            <div class="lever-stick"></div>
+          </div>
+        </div>
+        <button class="casino-close pixel-btn" id="casinoClose">EXIT</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/skins.js"></script>
+    <script src="js/cube.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/teleport.js"></script>
+    <script src="js/mines.js"></script>
+    <script src="js/casino.js"></script>
+    <script src="js/game.js"></script>
   </body>
 </html>

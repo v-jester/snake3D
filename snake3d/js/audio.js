@@ -355,10 +355,10 @@ function pauseMusic() {
 }
 
 function resumeMusic() {
-  if (currentMusic) {
+  if (currentMusic && !currentMusic.playing) {
     currentMusic.playing = true;
     startMusic();
-  } else {
+  } else if (!currentMusic) {
     startMusic();
   }
 }

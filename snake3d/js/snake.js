@@ -125,7 +125,7 @@ function rebuildSnakeMeshes() {
 
 function spawnApple() {
   const n = CONFIG.gridSize;
-  for (let attempt = 0; attempt < 500; attempt++) {
+  for (let attempt = 0; attempt < 1000; attempt++) {
     const face = Math.floor(Math.random() * 6);
     const i = Math.floor(Math.random() * n);
     const j = Math.floor(Math.random() * n);

@@ -1,0 +1,101 @@
+.menu-screen,
+.gameover-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 20, 40, 0.95) 0%,
+    rgba(5, 5, 15, 0.98) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  backdrop-filter: blur(5px);
+}
+
+.menu-screen.hidden,
+.gameover-screen.hidden {
+  display: none;
+}
+
+.menu-title {
+  font-family: "Orbitron", monospace;
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(
+    135deg,
+    var(--neon-green) 0%,
+    var(--neon-blue) 50%,
+    var(--neon-pink) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.menu-subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 50px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.start-btn,
+.restart-btn {
+  font-family: "Orbitron", monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 18px 50px;
+  background: transparent;
+  border: 3px solid var(--neon-green);
+  color: var(--neon-green);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  pointer-events: auto;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+  background: var(--neon-green);
+  color: var(--dark-bg);
+  box-shadow: 0 0 30px var(--neon-green);
+  transform: scale(1.05);
+}
+
+.restart-btn {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  margin-top: 30px;
+}
+
+.restart-btn:hover {
+  background: var(--neon-pink);
+  box-shadow: 0 0 30px var(--neon-pink);
+}
+
+.controls-info {
+  margin-top: 40px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.controls-info h3 {
+  font-family: "Orbitron", monospace;
+  font-size: 1rem;
+  color: var(--neon-blue);
+  margin-bottom: 15px;
+}
+
+.controls-info p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
